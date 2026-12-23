@@ -1,61 +1,814 @@
 <!doctype html>
 <html lang="bn">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f8f2ed"><title>RIKTI | Fashion & Cosmetics</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f8f2ed">
+<title>RIKTI | Fashion & Cosmetics</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&family=Noto+Sans+Bengali:wght@400;500&display=swap');
-:root{--wine:#633b47;--pink:#d7a0a9;--cream:#f8f2ed;--line:#eadfd9;--ink:#33242a;--muted:#927e7d}
-*{box-sizing:border-box}body{margin:0;background:#fffdfb;color:var(--ink);font-family:'DM Sans','Noto Sans Bengali',sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.bar{background:var(--wine);color:white;text-align:center;padding:9px;font-size:11px;letter-spacing:1px}header{position:sticky;top:0;background:#fffdfbf2;z-index:5;border-bottom:1px solid var(--line)}nav{max-width:1200px;margin:auto;padding:16px 5%;display:flex;justify-content:space-between;align-items:center;gap:15px}.logo{font:600 25px 'Playfair Display';letter-spacing:4px;color:var(--wine)}.logo small{display:block;font:10px 'DM Sans';letter-spacing:2px;text-align:center}.navbtn{border:1px solid var(--line);background:white;color:var(--wine);padding:10px 13px}.hero{display:grid;grid-template-columns:1fr 1fr;background:var(--cream);min-height:420px}.heroText{padding:65px 9%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}.eyebrow{font-size:10px;letter-spacing:3px;color:#a47a7c}.hero h1{font:400 clamp(42px,5vw,68px)/1.1 'Playfair Display';color:var(--wine);margin:20px 0}.hero p{font-size:13px;line-height:1.9;color:var(--muted)}.hero img{width:100%;height:100%;min-height:420px;object-fit:cover}.btn{background:var(--wine);color:white;border:0;padding:13px 22px;font-size:11px;letter-spacing:1px}.wrap{max-width:1200px;margin:auto;padding:55px 5%}.head{text-align:center;margin-bottom:25px}.head h2{font:36px 'Playfair Display';font-weight:400;color:var(--wine)}.head p{font-size:12px;color:var(--muted)}.toolbar,.filters{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:18px}.toolbar input,.toolbar select,.field{padding:12px;border:1px solid var(--line);background:white;min-width:0}.toolbar input{flex:1}.filters button{padding:9px 15px;border:1px solid var(--line);background:white;color:var(--wine);font-size:11px}.filters button.active{background:var(--wine);color:white}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px 14px}.card img{width:100%;height:240px;object-fit:cover;background:var(--cream)}.card h3{font-size:13px;font-weight:500}.card p{font-size:11px;color:var(--muted)}.price{color:var(--wine);font-weight:700}.card button{width:100%;padding:10px;margin-top:8px;background:var(--wine);color:white;border:0;font-size:10px}.panel{border:1px solid var(--line);padding:20px;margin:15px 0;background:#fff}.panel h3{font:24px 'Playfair Display';color:var(--wine)}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field{width:100%;margin:5px 0 12px}.wide{grid-column:1/-1}.muted{font-size:12px;color:var(--muted);line-height:1.7}.hidden{display:none!important}.status{padding:10px;background:var(--cream);margin:10px 0;font-size:12px}.stars{color:#b78342}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.productSections{display:grid;grid-template-columns:1fr 1fr;gap:20px}footer{background:#392831;color:#f7eae7;padding:35px 6%;font-size:12px;line-height:2}footer a{color:#f7eae7}@media(max-width:750px){.hero{grid-template-columns:1fr}.hero img{min-height:250px;height:280px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 10px}.card img{height:190px}.formgrid,.productSections{grid-template-columns:1fr}.wide{grid-column:auto}.wrap{padding:40px 4%}.heroText{padding:40px 7%}nav{padding:13px 4%}}
+
+:root{
+--wine:#633b47;
+--pink:#d7a0a9;
+--cream:#f8f2ed;
+--line:#eadfd9;
+--ink:#33242a;
+--muted:#927e7d;
+}
+*{box-sizing:border-box}
+body{margin:0;background:#fffdfb;color:var(--ink);font-family:'DM Sans','Noto Sans Bengali',sans-serif}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.bar{background:var(--wine);color:white;text-align:center;padding:9px;font-size:11px;letter-spacing:1px}
+header{position:sticky;top:0;background:#fffdfbf2;z-index:5;border-bottom:1px solid var(--line)}
+nav{max-width:1200px;margin:auto;padding:16px 5%;display:flex;justify-content:space-between;align-items:center;gap:15px}
+.logo{font:600 25px 'Playfair Display';letter-spacing:4px;color:var(--wine);text-decoration:none}
+.logo small{display:block;font:10px 'DM Sans';letter-spacing:2px;text-align:center}
+.navbtn{border:1px solid var(--line);background:white;color:var(--wine);padding:10px 13px}
+.hero{display:grid;grid-template-columns:1fr 1fr;background:var(--cream);min-height:420px}
+.heroText{padding:65px 9%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.eyebrow{font-size:10px;letter-spacing:3px;color:#a47a7c}
+.hero h1{font:400 clamp(42px,5vw,68px)/1.1 'Playfair Display';color:var(--wine);margin:20px 0}
+.hero p{font-size:13px;line-height:1.9;color:var(--muted)}
+.hero img{width:100%;height:100%;min-height:420px;object-fit:cover}
+.btn{background:var(--wine);color:white;border:0;padding:13px 22px;font-size:11px;letter-spacing:1px}
+.wrap{max-width:1200px;margin:auto;padding:55px 5%}
+.head{text-align:center;margin-bottom:25px}
+.head h2{font:36px 'Playfair Display';font-weight:400;color:var(--wine)}
+.head p{font-size:12px;color:var(--muted)}
+.toolbar,.filters{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:18px}
+.toolbar input,.toolbar select,.field{padding:12px;border:1px solid var(--line);background:white;min-width:0}
+.toolbar input{flex:1}
+.filters button{padding:9px 15px;border:1px solid var(--line);background:white;color:var(--wine);font-size:11px}
+.filters button.active{background:var(--wine);color:white}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 14px}
+.card{min-width:0}
+.card img{width:100%;height:240px;object-fit:cover;background:var(--cream)}
+.card h3{font-size:13px;font-weight:500}
+.card p{font-size:11px;color:var(--muted)}
+.price{color:var(--wine);font-weight:700}
+.card button{width:100%;padding:10px;margin-top:8px;background:var(--wine);color:white;border:0;font-size:10px}
+.card button.secondary{background:var(--cream);color:var(--wine)}
+.panel{border:1px solid var(--line);padding:20px;margin:15px 0;background:#fff}
+.panel h3{font:24px 'Playfair Display';color:var(--wine)}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.field{width:100%;margin:5px 0 12px}
+.wide{grid-column:1/-1}
+.muted{font-size:12px;color:var(--muted);line-height:1.7}
+.hidden{display:none!important}
+.status{padding:10px;background:var(--cream);margin:10px 0;font-size:12px}
+.stars{color:#b78342}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.productSections{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.productSections .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.productSections .card img{height:190px}
+.empty{padding:20px;text-align:center;color:var(--muted);font-size:12px;background:#fff}
+.error{padding:14px;background:#fff0ed;color:#9b3434;border:1px solid #f0caca;margin:12px 0;font-size:12px;line-height:1.7}
+footer{background:#392831;color:#f7eae7;padding:35px 6%;font-size:12px;line-height:2}
+footer a{color:#f7eae7}
+@media(max-width:750px){
+.hero{grid-template-columns:1fr}
+.hero img{min-height:250px;height:280px}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 10px}
+.card img{height:190px}
+.formgrid,.productSections{grid-template-columns:1fr}
+.productSections .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.wide{grid-column:auto}
+.wrap{padding:40px 4%}
+.heroText{padding:40px 7%}
+nav{padding:13px 4%}
+}
 </style>
 </head>
-<body>
-<div class="bar">FASHION · BEAUTY · ELEGANCE — WELCOME TO RIKTI</div>
-<header><nav><a class="logo" href="#">RIKTI<small>FASHION & COSMETICS</small></a><div class="row"><button class="navbtn" onclick="openAccount()">Account</button><button class="navbtn" onclick="showCart()">Bag (<span id="cartCount">0</span>)</button></div></nav></header>
-<section class="hero"><div class="heroText"><span class="eyebrow">THE NEW SEASON COLLECTION</span><h1>Elegance in<br>Every Detail.</h1><p>Discover a world of fashion and beauty, thoughtfully selected for your everyday style.</p><button class="btn" onclick="document.getElementById('shop').scrollIntoView()">EXPLORE COLLECTION</button></div><img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=1000" alt="Fashion collection"></section>
-<section class="wrap" id="shop"><div class="head"><span class="eyebrow">THE RIKTI EDIT</span><h2>Discover Our Collection</h2><p>Clothing, cosmetics and beauty essentials.</p></div>
-<div class="toolbar"><input id="search" placeholder="Search products..." oninput="loadProducts()"><select id="sort" onchange="loadProducts()"><option value="">Sort products</option><option value="price.asc">Price low to high</option><option value="price.desc">Price high to low</option><option value="created_at.desc">Newest</option></select></div>
-<div class="filters"><button class="active" onclick="setCategory('')">All</button><button onclick="setCategory('Clothing')">Clothing</button><button onclick="setCategory('Cosmetics')">Cosmetics</button><button onclick="setCategory('Skincare')">Skincare</button><button onclick="setCategory('Accessories')">Accessories</button></div>
-<div class="productSections"><div><h3>New Arrivals</h3><div class="grid" id="newProducts"></div></div><div><h3>Best Sellers</h3><div class="grid" id="bestProducts"></div></div></div><h3>All Products</h3><div class="grid" id="products"></div>
-</section>
-<section class="wrap"><div class="panel"><h3>My Account</h3><div id="accountStatus" class="muted">Sign in to view your account and orders.</div><div class="row"><button class="btn" onclick="openAccount()">LOGIN / REGISTER</button><button class="navbtn" onclick="loadOrders()">MY ORDERS</button></div></div>
-<div class="panel"><h3>Track an Order</h3><p class="muted">Enter your order number and phone number. Tracking lookup will be enabled through a secure server function before public launch.</p><div class="row"><input class="field" id="trackNo" placeholder="Order number"><input class="field" id="trackPhone" placeholder="Phone number"><button class="btn" onclick="trackOrder()">TRACK</button></div><div id="trackResult"></div></div>
-<div class="panel"><h3>My Delivery Addresses</h3><div id="addressList" class="muted">Login to manage saved addresses.</div><button class="navbtn" onclick="addAddress()">ADD ADDRESS</button></div>
-<div class="panel"><h3>Customer Reviews</h3><div id="reviews" class="muted">Product reviews appear here.</div></div>
-</section>
-<footer><h2 style="font:28px 'Playfair Display'">RIKTI</h2><p>FASHION & COSMETICS</p><p>Payments: Cash on Delivery · bKash</p><p>WhatsApp Support: number to be added later</p><p><a href="#privacy">Privacy Policy</a> · <a href="#returns">Return & Refund Policy</a></p><p id="privacy">Privacy: Customer information is used only to process orders and provide customer service.</p><p id="returns">Returns: Contact the store with your order details to request return support. Final policy must be confirmed by the store owner.</p></footer>
 
-<div id="accountModal" class="hidden" style="position:fixed;inset:0;background:#24161bbd;z-index:20;overflow:auto;padding:20px"><div class="panel" style="max-width:460px;margin:8vh auto"><div class="row" style="justify-content:space-between"><h3>Customer Account</h3><button onclick="closeAccount()">✕</button></div><input class="field" id="authName" placeholder="Full name (for registration)"><input class="field" id="authPhone" placeholder="Phone number"><input class="field" id="authEmail" type="email" placeholder="Email address"><input class="field" id="authPassword" type="password" placeholder="Password"><div class="row"><button class="btn" onclick="signUp()">REGISTER</button><button class="navbtn" onclick="signIn()">LOGIN</button><button class="navbtn" onclick="signOut()">LOGOUT</button></div><p id="authMessage" class="muted"></p></div></div>
-<div id="cartModal" class="hidden" style="position:fixed;inset:0;background:#24161bbd;z-index:21;overflow:auto;padding:20px"><div class="panel" style="max-width:600px;margin:5vh auto"><div class="row" style="justify-content:space-between"><h3>Shopping Bag</h3><button onclick="document.getElementById('cartModal').classList.add('hidden')">✕</button></div><div id="cartLines"></div><p id="cartTotal"></p><button class="btn" onclick="placeOrder()">PLACE ORDER</button></div></div>
+<body>
+
+<div class="bar">FASHION · BEAUTY · ELEGANCE — WELCOME TO RIKTI</div>
+
+<header>
+<nav>
+<a class="logo" href="#">RIKTI<small>FASHION & COSMETICS</small></a>
+<div class="row">
+<button class="navbtn" onclick="openAccount()">Account</button>
+<button class="navbtn" onclick="showCart()">Bag (<span id="cartCount">0</span>)</button>
+</div>
+</nav>
+</header>
+
+<section class="hero">
+<div class="heroText">
+<span class="eyebrow">THE NEW SEASON COLLECTION</span>
+<h1>Elegance in<br>Every Detail.</h1>
+<p>Discover a world of fashion and beauty, thoughtfully selected for your everyday style.</p>
+<button class="btn" onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})">EXPLORE COLLECTION</button>
+</div>
+<img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=1000" alt="Fashion collection">
+</section>
+
+<section class="wrap" id="shop">
+
+<div class="head">
+<span class="eyebrow">THE RIKTI EDIT</span>
+<h2>Discover Our Collection</h2>
+<p>Clothing, cosmetics and beauty essentials.</p>
+</div>
+
+<div class="toolbar">
+<input id="search" placeholder="Search products..." oninput="renderProducts()">
+<select id="sort" onchange="renderProducts()">
+<option value="">Sort products</option>
+<option value="price.asc">Price low to high</option>
+<option value="price.desc">Price high to low</option>
+<option value="created_at.desc">Newest</option>
+</select>
+</div>
+
+<div class="filters">
+<button class="active" onclick="setCategory('')">All</button>
+<button onclick="setCategory('Clothing')">Clothing</button>
+<button onclick="setCategory('Cosmetics')">Cosmetics</button>
+<button onclick="setCategory('Skincare')">Skincare</button>
+<button onclick="setCategory('Accessories')">Accessories</button>
+</div>
+
+<div id="productError"></div>
+
+<div class="productSections">
+<div>
+<h3>New Arrivals</h3>
+<div class="grid" id="newProducts">
+<div class="empty">Loading products...</div>
+</div>
+</div>
+<div>
+<h3>Best Sellers</h3>
+<div class="grid" id="bestProducts">
+<div class="empty">Loading products...</div>
+</div>
+</div>
+</div>
+
+<h3>All Products</h3>
+<div class="grid" id="products">
+<div class="empty">Loading products...</div>
+</div>
+</section>
+
+<section class="wrap">
+
+<div class="panel">
+<h3>My Account</h3>
+<div id="accountStatus" class="muted">Sign in to view your account and orders.</div>
+<div class="row">
+<button class="btn" onclick="openAccount()">LOGIN / REGISTER</button>
+<button class="navbtn" onclick="loadOrders()">MY ORDERS</button>
+</div>
+</div>
+
+<div class="panel">
+<h3>Track an Order</h3>
+<p class="muted">Order tracking is available after login through My Orders.</p>
+<div class="row">
+<input class="field" id="trackNo" placeholder="Order number">
+<input class="field" id="trackPhone" placeholder="Phone number">
+<button class="btn" onclick="trackOrder()">TRACK</button>
+</div>
+<div id="trackResult"></div>
+</div>
+
+<div class="panel">
+<h3>My Delivery Addresses</h3>
+<div id="addressList" class="muted">Login to manage saved addresses.</div>
+<button class="navbtn" onclick="addAddress()">ADD ADDRESS</button>
+</div>
+
+<div class="panel">
+<h3>Customer Reviews</h3>
+<div id="reviews" class="muted">Product reviews appear here.</div>
+</div>
+
+</section>
+
+<footer>
+<h2 style="font:28px 'Playfair Display'">RIKTI</h2>
+<p>FASHION & COSMETICS</p>
+<p>Payments: Cash on Delivery · bKash</p>
+<p>WhatsApp Support: number to be added later</p>
+<p><a href="#privacy">Privacy Policy</a> · <a href="#returns">Return & Refund Policy</a></p>
+<p id="privacy">Privacy: Customer information is used only to process orders and provide customer service.</p>
+<p id="returns">Returns: Contact the store with your order details to request return support. Final policy must be confirmed by the store owner.</p>
+</footer>
+
+<div id="accountModal" class="hidden" style="position:fixed;inset:0;background:#24161bbd;z-index:20;overflow:auto;padding:20px">
+<div class="panel" style="max-width:460px;margin:8vh auto">
+<div class="row" style="justify-content:space-between">
+<h3>Customer Account</h3>
+<button onclick="closeAccount()">✕</button>
+</div>
+<input class="field" id="authName" placeholder="Full name (for registration)">
+<input class="field" id="authPhone" placeholder="Phone number">
+<input class="field" id="authEmail" type="email" placeholder="Email address">
+<input class="field" id="authPassword" type="password" placeholder="Password">
+<div class="row">
+<button class="btn" onclick="signUp()">REGISTER</button>
+<button class="navbtn" onclick="signIn()">LOGIN</button>
+<button class="navbtn" onclick="signOut()">LOGOUT</button>
+</div>
+<p id="authMessage" class="muted"></p>
+</div>
+</div>
+
+<div id="cartModal" class="hidden" style="position:fixed;inset:0;background:#24161bbd;z-index:21;overflow:auto;padding:20px">
+<div class="panel" style="max-width:600px;margin:5vh auto">
+<div class="row" style="justify-content:space-between">
+<h3>Shopping Bag</h3>
+<button onclick="document.getElementById('cartModal').classList.add('hidden')">✕</button>
+</div>
+<div id="cartLines"></div>
+<p id="cartTotal"></p>
+<button class="btn" onclick="placeOrder()">PLACE ORDER</button>
+</div>
+</div>
+
 <script>
-/* Paste Supabase Project URL and publishable/anon key below. Never use service_role here. */
+/* SUPABASE CONFIGURATION */
 const SUPABASE_URL="https://hetmbtqccztoqatoweqz.supabase.co";
 const SUPABASE_ANON_KEY="sb_publishable_Mc-TiQ8WpzvhU_FyoETduw_St-BwuYm";
-const db=(window.supabase && SUPABASE_URL.startsWith("https://") && SUPABASE_ANON_KEY.startsWith("eyJ"))
-const db=window.supabase && SUPABASE_URL.startsWith("https://") && (SUPABASE_ANON_KEY.startsWith("eyJ") || SUPABASE_ANON_KEY.startsWith("sb_publishable_")) ? window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY):null;
-let category="",products=[],cart=JSON.parse(localStorage.getItem("rikti_cart_v3")||"[]");
+
+/* FIXED: db is declared only once */
+const db =
+  window.supabase &&
+  SUPABASE_URL.startsWith("https://") &&
+  (SUPABASE_ANON_KEY.startsWith("eyJ") ||
+   SUPABASE_ANON_KEY.startsWith("sb_publishable_"))
+  ? window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY)
+  : null;
+
+let category="";
+let products=[];
+let cart=[];
+
+const $ = id => document.getElementById(id);
+
 function msg(t){alert(t)}
-function requireDb(){if(!db){msg("Supabase URL and publishable/anon key have not been configured yet.");return false}return true}
-function setCategory(c){category=c;document.querySelectorAll(".filters button").forEach(b=>b.classList.toggle("active",b.textContent.trim()===(c||"All")));loadProducts()}
-function card(p){return `<article class="card"><img src="${p.image_url||'https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=500'}" alt=""><h3>${esc(p.name)}</h3><p>${esc(p.category)}</p><span class="price">৳${p.price}</span><button onclick="addCart('${p.id}')">ADD TO BAG</button><button onclick="showReviews('${p.id}')">REVIEWS</button></article>`}
-function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-async function loadProducts(){if(!requireDb())return;let q=db.from("products").select("*").eq("is_active",true);if(category)q=q.eq("category",category);let term=document.getElementById("search").value.trim();if(term)q=q.ilike("name",`%${term}%`);let sort=document.getElementById("sort").value;if(sort){let [col,asc]=sort.split(".");q=q.order(col,{ascending:asc==="asc"})}else q=q.order("created_at",{ascending:false});let {data,error}=await q.limit(60);if(error){msg(error.message);return}products=data||[];document.getElementById("products").innerHTML=products.map(card).join("")||"No products yet. Products will appear after they are added to the database.";document.getElementById("newProducts").innerHTML=products.filter(p=>p.is_new).slice(0,4).map(card).join("");document.getElementById("bestProducts").innerHTML=products.filter(p=>p.is_best_seller).slice(0,4).map(card).join("")}
-function addCart(id){let p=products.find(x=>x.id===id);if(!p)return;let x=cart.find(x=>x.id===id);if(x)x.qty++;else cart.push({id,qty:1,name:p.name,price:p.price});localStorage.setItem("rikti_cart_v3",JSON.stringify(cart));document.getElementById("cartCount").textContent=cart.reduce((s,x)=>s+x.qty,0)}
-function showCart(){document.getElementById("cartLines").innerHTML=cart.map(x=>`<p>${esc(x.name)} × ${x.qty} — ৳${x.price*x.qty}</p>`).join("")||"Cart is empty";document.getElementById("cartTotal").textContent="Subtotal: ৳"+cart.reduce((s,x)=>s+x.price*x.qty,0);document.getElementById("cartModal").classList.remove("hidden")}
-function openAccount(){document.getElementById("accountModal").classList.remove("hidden")}
-function closeAccount(){document.getElementById("accountModal").classList.add("hidden")}
-async function signUp(){if(!requireDb())return;let email=authEmail.value.trim(),password=authPassword.value,name=authName.value.trim(),phone=authPhone.value.trim();let {error}=await db.auth.signUp({email,password,options:{data:{full_name:name,phone}}});authMessage.textContent=error?error.message:"Registration submitted. Check your email if confirmation is enabled."}
-async function signIn(){if(!requireDb())return;let {data,error}=await db.auth.signInWithPassword({email:authEmail.value.trim(),password:authPassword.value});authMessage.textContent=error?error.message:"Logged in successfully.";if(data.user){closeAccount();refreshAccount()}}
-async function signOut(){if(!requireDb())return;let {error}=await db.auth.signOut();authMessage.textContent=error?error.message:"Logged out.";refreshAccount()}
-async function refreshAccount(){if(!db)return;let {data}=await db.auth.getUser();document.getElementById("accountStatus").textContent=data.user?"Signed in: "+data.user.email:"Not signed in"}
-async function currentUser(){let {data}=await db.auth.getUser();return data.user}
-async function placeOrder(){if(!requireDb())return;if(!cart.length)return msg("Your cart is empty.");let user=await currentUser();if(!user){openAccount();return msg("Please login before placing an order.")}let name=prompt("Your full name");if(!name)return;let phone=prompt("Phone number");if(!phone)return;let address=prompt("Full delivery address");if(!address)return;let payment=prompt("Payment: type COD or bKash","COD");payment=(payment||"COD").toLowerCase()==="bkash"?"bkash":"cod";let subtotal=cart.reduce((s,x)=>s+x.price*x.qty,0),delivery=80,number="RK-"+Date.now().toString().slice(-9);let {data:order,error}=await db.from("orders").insert({order_number:number,user_id:user.id,customer_name:name,phone,address_line:address,payment_method:payment,subtotal,delivery_fee:delivery,total:subtotal+delivery}).select().single();if(error)return msg(error.message);let rows=cart.map(x=>({order_id:order.id,product_id:x.id,product_name:x.name,unit_price:x.price,quantity:x.qty}));let result=await db.from("order_items").insert(rows);if(result.error)return msg("Order created, but item saving failed: "+result.error.message);cart=[];localStorage.removeItem("rikti_cart_v3");document.getElementById("cartCount").textContent="0";msg("Order placed. Your order number is "+number);showCart()}
-async function loadOrders(){if(!requireDb())return;let user=await currentUser();if(!user)return msg("Please login first.");let {data,error}=await db.from("orders").select("order_number,order_status,total,created_at").eq("user_id",user.id).order("created_at",{ascending:false});if(error)return msg(error.message);document.getElementById("accountStatus").innerHTML=(data||[]).map(x=>`${esc(x.order_number)} · ${esc(x.order_status)} · ৳${x.total}`).join("<br>")||"No orders yet"}
-async function trackOrder(){if(!requireDb())return;msg("For privacy, order tracking is currently available after login in My Orders. Public phone-based tracking needs a secure server-side function before launch.");await loadOrders()}
-async function addAddress(){if(!requireDb())return;let user=await currentUser();if(!user)return msg("Please login first.");let name=prompt("Recipient name"),phone=prompt("Phone"),address=prompt("Address"),area=prompt("Area / city");if(!name||!phone||!address)return;let {error}=await db.from("addresses").insert({user_id:user.id,recipient_name:name,phone,address_line:address,area:area||""});msg(error?error.message:"Address saved.");loadAddresses()}
-async function loadAddresses(){if(!db)return;let user=await currentUser();if(!user)return;let {data,error}=await db.from("addresses").select("*").eq("user_id",user.id);document.getElementById("addressList").innerHTML=error?esc(error.message):(data||[]).map(a=>`${esc(a.recipient_name)} · ${esc(a.phone)} · ${esc(a.address_line)}`).join("<br>")||"No saved addresses"}
-async function showReviews(id){if(!requireDb())return;let {data,error}=await db.from("reviews").select("rating,review_text,created_at").eq("product_id",id).order("created_at",{ascending:false});if(error)return msg(error.message);document.getElementById("reviews").innerHTML=(data||[]).map(r=>"★".repeat(r.rating)+"☆".repeat(5-r.rating)+" — "+esc(r.review_text)).join("<br>")||"No reviews yet";let rating=prompt("Rate this product from 1 to 5");if(rating===null)return;let text=prompt("Write your review")||"";let user=await currentUser();if(!user)return msg("Login required to submit a review.");let {error:e}=await db.from("reviews").upsert({product_id:id,user_id:user.id,rating:Number(rating),review_text:text},{onConflict:"product_id,user_id"});msg(e?e.message:"Review submitted.");showReviews(id)}
-if(db){db.auth.onAuthStateChange(()=>{refreshAccount();loadAddresses()});loadProducts();refreshAccount();}else{document.getElementById("products").textContent="Connect your Supabase project to load products.";document.getElementById("newProducts").textContent="";document.getElementById("bestProducts").textContent=""}
+
+function requireDb(){
+if(!db){
+msg("Supabase connection পাওয়া যায়নি। URL ও Publishable Key পরীক্ষা করো।");
+return false;
+}
+return true;
+}
+
+function esc(s){
+return String(s??"").replace(/[&<>"']/g,c=>({
+"&":"&amp;",
+"<":"&lt;",
+">":"&gt;",
+'"':"&quot;",
+"'":"&#39;"
+}[c]));
+}
+
+/* CART RESTORE */
+try{
+const saved=JSON.parse(localStorage.getItem("rikti_cart_v3")||"[]");
+cart=Array.isArray(saved)?saved:[];
+}catch(e){
+cart=[];
+}
+
+function updateCartCount(){
+$("cartCount").textContent=cart.reduce((s,x)=>s+(Number(x.qty)||0),0);
+}
+
+function setCategory(c){
+category=c;
+document.querySelectorAll(".filters button").forEach(b=>{
+b.classList.toggle("active",b.textContent.trim()===(c||"All"));
+});
+renderProducts();
+}
+
+/* PRODUCT CARD */
+function card(p){
+const image=p.image_url || "https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=500";
+return `
+<article class="card">
+<img src="${esc(image)}" alt="${esc(p.name)}" loading="lazy"
+onerror="this.src='https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=500'">
+<h3>${esc(p.name)}</h3>
+<p>${esc(p.category)}</p>
+<span class="price">৳${Number(p.price||0).toLocaleString("en-BD")}</span>
+<button onclick="addCart('${esc(p.id)}')">ADD TO BAG</button>
+<button class="secondary" onclick="showReviews('${esc(p.id)}')">REVIEWS</button>
+</article>`;
+}
+
+/* LOAD ALL ACTIVE PRODUCTS FROM SUPABASE */
+async function loadProducts(){
+if(!requireDb())return;
+
+$("productError").innerHTML="";
+$("products").innerHTML='<div class="empty">Loading products...</div>';
+$("newProducts").innerHTML='<div class="empty">Loading...</div>';
+$("bestProducts").innerHTML='<div class="empty">Loading...</div>';
+
+try{
+const {data,error}=await db
+.from("products")
+.select("*")
+.eq("is_active",true)
+.order("created_at",{ascending:false})
+.limit(100);
+
+if(error)throw error;
+
+products=data||[];
+
+renderProducts();
+
+}catch(error){
+console.error("Product loading error:",error);
+
+const errorHTML=`
+<div class="error">
+<strong>Products load হয়নি!</strong><br>
+${esc(error.message)}<br>
+Supabase Table, RLS Policy এবং Database connection পরীক্ষা করতে হবে।
+</div>`;
+
+$("productError").innerHTML=errorHTML;
+$("products").innerHTML='<div class="empty">পণ্য লোড করা যায়নি।</div>';
+$("newProducts").innerHTML="";
+$("bestProducts").innerHTML="";
+}
+}
+
+/* RENDER PRODUCTS */
+function renderProducts(){
+if(!products.length){
+$("products").innerHTML='<div class="empty">এখনো কোনো Product যোগ করা হয়নি।</div>';
+$("newProducts").innerHTML='<div class="empty">No new arrivals yet.</div>';
+$("bestProducts").innerHTML='<div class="empty">No best sellers yet.</div>';
+return;
+}
+
+let all=[...products];
+
+/* SEARCH */
+const term=$("search").value.trim().toLowerCase();
+if(term){
+all=all.filter(p=>
+String(p.name||"").toLowerCase().includes(term) ||
+String(p.category||"").toLowerCase().includes(term) ||
+String(p.description||"").toLowerCase().includes(term)
+);
+}
+
+/* CATEGORY */
+if(category){
+all=all.filter(p=>p.category===category);
+}
+
+/* SORT */
+const sort=$("sort").value;
+if(sort==="price.asc"){
+all.sort((a,b)=>Number(a.price)-Number(b.price));
+}else if(sort==="price.desc"){
+all.sort((a,b)=>Number(b.price)-Number(a.price));
+}else{
+all.sort((a,b)=>new Date(b.created_at)-new Date(a.created_at));
+}
+
+$("products").innerHTML=all.map(card).join("") ||
+'<div class="empty">এই নামে কোনো Product পাওয়া যায়নি।</div>';
+
+/* NEW ARRIVALS: explicitly marked products first.
+   If none are marked, show the latest products. */
+let newest=products.filter(p=>p.is_new===true);
+if(!newest.length)newest=products.slice(0,4);
+
+$("newProducts").innerHTML=newest.slice(0,4).map(card).join("") ||
+'<div class="empty">No new arrivals yet.</div>';
+
+/* BEST SELLERS: marked products only.
+   Admin can mark these from the database later. */
+let best=products.filter(p=>p.is_best_seller===true || p.is_featured===true);
+
+$("bestProducts").innerHTML=best.slice(0,4).map(card).join("") ||
+'<div class="empty">Best sellers এখনো নির্বাচন করা হয়নি।</div>';
+}
+
+/* CART */
+function addCart(id){
+const p=products.find(x=>String(x.id)===String(id));
+if(!p)return msg("Product পাওয়া যায়নি।");
+
+if(Number(p.stock)<=0)return msg("এই Product বর্তমানে Stock-এ নেই।");
+
+const existing=cart.find(x=>String(x.id)===String(id));
+
+if(existing){
+if(Number(existing.qty)>=Number(p.stock))return msg("Stock-এর চেয়ে বেশি নেওয়া যাবে না।");
+existing.qty++;
+}else{
+cart.push({
+id:p.id,
+qty:1,
+name:p.name,
+price:Number(p.price)
+});
+}
+
+localStorage.setItem("rikti_cart_v3",JSON.stringify(cart));
+updateCartCount();
+msg("Product Bag-এ যোগ হয়েছে।");
+}
+
+function showCart(){
+const lines=cart.map(x=>`
+<p>${esc(x.name)} × ${Number(x.qty)} — ৳${Number(x.price)*Number(x.qty)}</p>
+`).join("");
+
+$("cartLines").innerHTML=lines||'<div class="empty">Cart is empty</div>';
+
+const total=cart.reduce((s,x)=>s+Number(x.price)*Number(x.qty),0);
+$("cartTotal").textContent="Subtotal: ৳"+total.toLocaleString("en-BD");
+
+$("cartModal").classList.remove("hidden");
+}
+
+/* ACCOUNT */
+function openAccount(){$("accountModal").classList.remove("hidden")}
+function closeAccount(){$("accountModal").classList.add("hidden")}
+
+async function signUp(){
+if(!requireDb())return;
+
+const email=$("authEmail").value.trim();
+const password=$("authPassword").value;
+const name=$("authName").value.trim();
+const phone=$("authPhone").value.trim();
+
+if(!email||!password||!name){
+return msg("Name, Email ও Password পূরণ করো।");
+}
+
+if(password.length<6){
+return msg("Password কমপক্ষে ৬ অক্ষরের হতে হবে।");
+}
+
+const {error}=await db.auth.signUp({
+email,
+password,
+options:{data:{full_name:name,phone}}
+});
+
+$("authMessage").textContent=error
+?error.message
+:"Registration submitted. Email confirmation প্রয়োজন হলে Email চেক করো।";
+}
+
+async function signIn(){
+if(!requireDb())return;
+
+const {data,error}=await db.auth.signInWithPassword({
+email:$("authEmail").value.trim(),
+password:$("authPassword").value
+});
+
+$("authMessage").textContent=error
+?error.message
+:"Login successful.";
+
+if(data.user){
+closeAccount();
+await refreshAccount();
+await loadAddresses();
+}
+}
+
+async function signOut(){
+if(!requireDb())return;
+
+const {error}=await db.auth.signOut();
+
+$("authMessage").textContent=error?error.message:"Logged out.";
+await refreshAccount();
+$("addressList").textContent="Login to manage saved addresses.";
+}
+
+async function currentUser(){
+if(!db)return null;
+const {data,error}=await db.auth.getUser();
+if(error)return null;
+return data.user;
+}
+
+async function refreshAccount(){
+if(!db)return;
+
+const user=await currentUser();
+
+$("accountStatus").textContent=user
+?"Signed in: "+user.email
+:"Not signed in";
+}
+
+/* ORDER */
+async function placeOrder(){
+if(!requireDb())return;
+
+if(!cart.length)return msg("Your cart is empty.");
+
+const user=await currentUser();
+
+if(!user){
+openAccount();
+return msg("Order করতে Login করতে হবে।");
+}
+
+/* Verify product availability and prices from database */
+const ids=cart.map(x=>x.id);
+
+const {data:liveProducts,error:productError}=await db
+.from("products")
+.select("id,name,price,stock,is_active")
+.in("id",ids);
+
+if(productError)return msg(productError.message);
+
+for(const item of cart){
+const p=liveProducts.find(x=>String(x.id)===String(item.id));
+
+if(!p||!p.is_active)return msg("একটি Product আর পাওয়া যাচ্ছে না।");
+if(Number(p.stock)<Number(item.qty))return msg(p.name+" পর্যাপ্ত Stock-এ নেই।");
+}
+
+/* Use current database prices */
+const orderItems=cart.map(item=>{
+const p=liveProducts.find(x=>String(x.id)===String(item.id));
+return {
+id:p.id,
+name:p.name,
+price:Number(p.price),
+qty:Number(item.qty)
+};
+});
+
+const name=prompt("Your full name");
+if(!name)return;
+
+const phone=prompt("Phone number");
+if(!phone)return;
+
+const address=prompt("Full delivery address");
+if(!address)return;
+
+let payment=prompt("Payment: type COD or bKash","COD");
+payment=(payment||"COD").toLowerCase()==="bkash"?"bkash":"cod";
+
+const subtotal=orderItems.reduce((s,x)=>s+x.price*x.qty,0);
+const delivery=80;
+const number="RK-"+Date.now().toString().slice(-9);
+
+const {data:order,error}=await db
+.from("orders")
+.insert({
+order_number:number,
+user_id:user.id,
+customer_name:name,
+phone,
+address_line:address,
+payment_method:payment,
+subtotal,
+delivery_fee:delivery,
+total:subtotal+delivery
+})
+.select()
+.single();
+
+if(error)return msg("Order তৈরি হয়নি: "+error.message);
+
+const rows=orderItems.map(x=>({
+order_id:order.id,
+product_id:x.id,
+product_name:x.name,
+unit_price:x.price,
+quantity:x.qty
+}));
+
+const result=await db.from("order_items").insert(rows);
+
+if(result.error){
+return msg("Order তৈরি হয়েছে, কিন্তু Order Items সংরক্ষণ হয়নি: "+result.error.message);
+}
+
+cart=[];
+localStorage.removeItem("rikti_cart_v3");
+updateCartCount();
+
+msg("Order placed successfully. Your Order Number: "+number);
+
+$("cartModal").classList.add("hidden");
+}
+
+/* CUSTOMER ORDERS */
+async function loadOrders(){
+if(!requireDb())return;
+
+const user=await currentUser();
+if(!user)return msg("Please login first.");
+
+const {data,error}=await db
+.from("orders")
+.select("order_number,order_status,total,created_at")
+.eq("user_id",user.id)
+.order("created_at",{ascending:false});
+
+if(error)return msg(error.message);
+
+$("accountStatus").innerHTML=(data||[]).map(x=>`
+<div class="status">
+<strong>${esc(x.order_number)}</strong><br>
+Status: ${esc(x.order_status||"Pending")}<br>
+Total: ৳${esc(x.total)}
+</div>
+`).join("")||"No orders yet.";
+}
+
+async function trackOrder(){
+if(!requireDb())return;
+
+const orderNo=$("trackNo").value.trim();
+if(!orderNo)return msg("Order number লিখো।");
+
+const user=await currentUser();
+if(!user)return msg("Order tracking দেখতে Login করো।");
+
+const {data,error}=await db
+.from("orders")
+.select("order_number,order_status,total,created_at")
+.eq("user_id",user.id)
+.eq("order_number",orderNo)
+.maybeSingle();
+
+if(error)return msg(error.message);
+
+if(!data){
+$("trackResult").textContent="এই Order পাওয়া যায়নি।";
+return;
+}
+
+$("trackResult").innerHTML=`
+<div class="status">
+Order: ${esc(data.order_number)}<br>
+Status: ${esc(data.order_status||"Pending")}<br>
+Total: ৳${esc(data.total)}
+</div>`;
+}
+
+/* ADDRESSES */
+async function addAddress(){
+if(!requireDb())return;
+
+const user=await currentUser();
+if(!user)return msg("Please login first.");
+
+const name=prompt("Recipient name");
+if(!name)return;
+
+const phone=prompt("Phone");
+if(!phone)return;
+
+const address=prompt("Address");
+if(!address)return;
+
+const area=prompt("Area / city")||"";
+
+const {error}=await db.from("addresses").insert({
+user_id:user.id,
+recipient_name:name,
+phone,
+address_line:address,
+area
+});
+
+if(error)return msg(error.message);
+
+msg("Address saved.");
+loadAddresses();
+}
+
+async function loadAddresses(){
+if(!db)return;
+
+const user=await currentUser();
+if(!user){
+$("addressList").textContent="Login to manage saved addresses.";
+return;
+}
+
+const {data,error}=await db
+.from("addresses")
+.select("*")
+.eq("user_id",user.id);
+
+if(error){
+$("addressList").textContent=error.message;
+return;
+}
+
+$("addressList").innerHTML=(data||[]).map(a=>`
+<div class="status">
+${esc(a.recipient_name)} · ${esc(a.phone)}<br>
+${esc(a.address_line)} · ${esc(a.area)}
+</div>
+`).join("")||"No saved addresses.";
+}
+
+/* REVIEWS */
+async function showReviews(id){
+if(!requireDb())return;
+
+const {data,error}=await db
+.from("reviews")
+.select("rating,review_text,created_at")
+.eq("product_id",id)
+.order("created_at",{ascending:false});
+
+if(error)return msg(error.message);
+
+$("reviews").innerHTML=(data||[]).map(r=>`
+<div class="status">
+<span class="stars">${"★".repeat(Math.max(0,Math.min(5,Number(r.rating)||0)))}</span>
+<br>${esc(r.review_text||"")}
+</div>
+`).join("")||"No reviews yet.";
+
+const rating=prompt("Rate this product from 1 to 5");
+if(rating===null)return;
+
+const score=Number(rating);
+if(!Number.isInteger(score)||score<1||score>5){
+return msg("Rating অবশ্যই ১ থেকে ৫-এর মধ্যে হতে হবে।");
+}
+
+const user=await currentUser();
+if(!user)return msg("Review দিতে Login করতে হবে।");
+
+const text=prompt("Write your review")||"";
+
+const {error:e}=await db.from("reviews").upsert({
+product_id:id,
+user_id:user.id,
+rating:score,
+review_text:text
+},{onConflict:"product_id,user_id"});
+
+if(e)return msg(e.message);
+
+msg("Review submitted.");
+showReviews(id);
+}
+
+/* AUTH SESSION */
+async function initialize(){
+updateCartCount();
+
+if(!db){
+$("productError").innerHTML=`
+<div class="error">
+Supabase connection পাওয়া যায়নি। Project URL এবং Publishable Key পরীক্ষা করো।
+</div>`;
+$("products").innerHTML="";
+$("newProducts").innerHTML="";
+$("bestProducts").innerHTML="";
+return;
+}
+
+const {data,error}=await db.auth.getSession();
+
+if(error)console.error(error);
+
+await loadProducts();
+await refreshAccount();
+await loadAddresses();
+
+db.auth.onAuthStateChange(()=>{
+setTimeout(()=>{
+refreshAccount();
+loadAddresses();
+},0);
+});
+}
+
+initialize();
 </script>
-</body></html>
+
+</body>
+</html>
