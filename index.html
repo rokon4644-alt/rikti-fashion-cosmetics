@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f9e6ef">
+<title>Rikti Fashion & Cosmetics</title>
+
+<style>
+:root{
+ --pink:#e879a8;
+ --dark:#492438;
+ --light:#fff5f9;
+ --white:#fff;
+ --muted:#927889;
+ --border:#f1dce6;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+ font-family:Arial,'Noto Sans Bengali',sans-serif;
+ background:#fffafb;color:var(--dark);
+}
+button,input,select{font:inherit}
+button{cursor:pointer}
+header{
+ background:white;position:sticky;top:0;z-index:20;
+ box-shadow:0 2px 15px #5b244010;
+}
+.topbar{
+ background:#542b43;color:white;text-align:center;
+ padding:8px;font-size:12px;
+}
+.nav{
+ max-width:1200px;margin:auto;padding:16px 5%;
+ display:flex;align-items:center;justify-content:space-between;
+ gap:15px;
+}
+.logo{font-size:19px;font-weight:800;color:#c94f87}
+.logo small{display:block;font-size:10px;letter-spacing:2px;color:#987184}
+.navlinks{display:flex;gap:22px;align-items:center}
+.navlinks a{text-decoration:none;color:#563448;font-size:14px}
+.cartbtn{
+ background:#fce6ef;border:0;border-radius:30px;
+ padding:11px 17px;color:#a6386d;font-weight:bold;
+}
+.hero{
+ background:linear-gradient(110deg,#fae1ec,#fff4f8,#f4dce9);
+ padding:55px 6%;display:grid;
+ grid-template-columns:1fr 1fr;align-items:center;gap:30px;
+}
+.hero h1{font-size:clamp(35px,5vw,62px);line-height:1.15}
+.hero h1 span{color:#d4518d}
+.hero p{color:#805c70;line-height:1.8;margin:18px 0}
+.primary{
+ background:#d95791;color:white;border:0;
+ border-radius:30px;padding:14px 25px;font-weight:bold;
+}
+.hero img{width:100%;height:360px;object-fit:cover;border-radius:20px}
+.section{max-width:1200px;margin:auto;padding:55px 5%}
+.heading{text-align:center;margin-bottom:30px}
+.heading h2{font-size:29px}
+.heading p{color:var(--muted);margin-top:9px;font-size:14px}
+.categories{
+ display:grid;grid-template-columns:repeat(4,1fr);gap:18px;
+}
+.cat{
+ border-radius:15px;overflow:hidden;background:#fff0f6;
+ text-align:center;cursor:pointer;padding-bottom:15px;
+}
+.cat img{width:100%;height:150px;object-fit:cover}
+.cat h3{font-size:15px;margin-top:12px}
+.toolbar{
+ display:flex;justify-content:space-between;gap:12px;
+ flex-wrap:wrap;margin-bottom:22px;
+}
+.toolbar input,.toolbar select{
+ border:1px solid var(--border);padding:12px;
+ border-radius:10px;background:white;outline:none;
+}
+.toolbar input{flex:1;min-width:180px}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filter{
+ border:1px solid var(--border);background:white;
+ padding:10px 16px;border-radius:25px;color:#794c64;
+}
+.filter.active{background:#d95791;color:white;border-color:#d95791}
+.products{
+ display:grid;grid-template-columns:repeat(4,1fr);gap:20px;
+}
+.product{
+ border:1px solid var(--border);border-radius:15px;
+ overflow:hidden;background:white;position:relative;
+ transition:.2s;
+}
+.product:hover{transform:translateY(-4px);box-shadow:0 10px 25px #9d50721a}
+.product img{width:100%;height:220px;object-fit:cover}
+.pinfo{padding:14px}
+.pinfo h3{font-size:15px;margin-bottom:8px}
+.pinfo p{font-size:12px;color:var(--muted);margin-bottom:10px}
+.price{color:#d34e88;font-size:17px;font-weight:bold}
+.add{
+ width:100%;margin-top:12px;border:0;padding:11px;
+ background:#fce5ef;color:#a93d70;border-radius:9px;font-weight:bold;
+}
+.add:hover{background:#d95791;color:white}
+.badge{
+ position:absolute;top:10px;left:10px;
+ background:#d95791;color:white;padding:6px 10px;
+ border-radius:20px;font-size:11px;
+}
+.banner{
+ margin:15px 5%;padding:40px 25px;text-align:center;
+ background:#f9e6ef;border-radius:20px;
+}
+.banner h2{margin-bottom:10px}
+footer{background:#4d2a40;color:white;padding:40px 6%}
+.footergrid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:25px}
+footer p{font-size:13px;line-height:2;color:#e8cedb}
+footer h3{margin-bottom:12px}
+.overlay{
+ display:none;position:fixed;inset:0;background:#0008;z-index:50;
+}
+.overlay.show{display:block}
+.drawer{
+ position:absolute;right:0;top:0;height:100%;width:min(420px,100%);
+ background:white;padding:22px;overflow:auto;
+}
+.drawerhead{display:flex;justify-content:space-between;margin-bottom:20px}
+.close{border:0;background:#f8e6ee;border-radius:50%;padding:8px}
+.cartitem{
+ display:flex;gap:12px;align-items:center;
+ border-bottom:1px solid var(--border);padding:12px 0;
+}
+.cartitem img{width:65px;height:65px;object-fit:cover;border-radius:8px}
+.cartitem div{flex:1}
+.qty{display:flex;gap:8px;align-items:center;margin-top:8px}
+.qty button{border:0;padding:5px 9px;background:#f8e6ee;border-radius:5px}
+.total{font-size:20px;font-weight:bold;margin:20px 0}
+.checkout{
+ width:100%;padding:14px;border:0;border-radius:10px;
+ background:#d95791;color:white;font-weight:bold;
+}
+.modal{
+ display:none;position:fixed;inset:0;z-index:60;
+ background:#0008;align-items:center;justify-content:center;padding:15px;
+}
+.modal.show{display:flex}
+.modalbox{
+ background:white;border-radius:17px;padding:25px;
+ width:min(450px,100%);max-height:90vh;overflow:auto;
+}
+.modalbox h2{margin-bottom:18px}
+.modalbox input,.modalbox select,.modalbox textarea{
+ width:100%;padding:12px;margin:7px 0 13px;
+ border:1px solid var(--border);border-radius:8px;
+}
+.modalbox label{font-size:13px}
+.notice{font-size:12px;color:#947287;line-height:1.7;margin:12px 0}
+@media(max-width:800px){
+ .products{grid-template-columns:repeat(2,1fr);gap:12px}
+ .categories{grid-template-columns:repeat(2,1fr)}
+ .hero{grid-template-columns:1fr;padding:35px 6%}
+ .hero img{height:250px}
+ .navlinks{display:none}
+ .footergrid{grid-template-columns:1fr 1fr}
+ .section{padding:40px 4%}
+}
+@media(max-width:380px){
+ .products{gap:8px}
+ .product img{height:155px}
+ .pinfo{padding:10px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="topbar">Welcome to Rikti Fashion & Cosmetics | Fashion & Beauty</div>
+ <div class="nav">
+  <div class="logo">RIKTI <small>FASHION & COSMETICS</small></div>
+  <div class="navlinks">
+   <a href="#home">Home</a>
+   <a href="#categories">Categories</a>
+   <a href="#products">Products</a>
+   <a href="#about">About Us</a>
+  </div>
+  <button class="cartbtn" onclick="openCart()">🛍 Cart (<span id="count">0</span>)</button>
+ </div>
+</header>
+
+<section class="hero" id="home">
+ <div>
+  <p>WELCOME TO RIKTI FASHION & COSMETICS</p>
+  <h1>Discover Your <span>Beauty</span> & Style</h1>
+  <p>আপনার পছন্দের পোশাক ও কসমেটিকস এখন এক জায়গায়। নতুন কালেকশন আবিষ্কার করুন আমাদের সঙ্গে।</p>
+  <a href="#products"><button class="primary">Shop Now →</button></a>
+ </div>
+ <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=900" alt="Fashion collection">
+</section>
+
+<section class="section" id="categories">
+ <div class="heading">
+  <h2>Shop By Category</h2>
+  <p>আপনার পছন্দের ক্যাটাগরি বেছে নিন</p>
+ </div>
+ <div class="categories">
+  <div class="cat" onclick="choose('Clothing')">
+   <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=500">
+   <h3>Women's Clothing</h3>
+  </div>
+  <div class="cat" onclick="choose('Cosmetics')">
+   <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=500">
+   <h3>Cosmetics</h3>
+  </div>
+  <div class="cat" onclick="choose('Skincare')">
+   <img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=500">
+   <h3>Skincare</h3>
+  </div>
+  <div class="cat" onclick="choose('Accessories')">
+   <img src="https://images.unsplash.com/photo-1617038220319-276d3cfab638?w=500">
+   <h3>Accessories</h3>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="products">
+ <div class="heading">
+  <h2>Our Products</h2>
+  <p>Explore our latest collection</p>
+ </div>
+ <div class="toolbar">
+  <input id="search" placeholder="🔍 Search products..." oninput="render()">
+  <select id="sort" onchange="render()">
+   <option value="">Sort By</option>
+   <option value="low">Price: Low to High</option>
+   <option value="high">Price: High to Low</option>
+  </select>
+ </div>
+ <div class="filters">
+  <button class="filter active" onclick="choose('All',this)">All</button>
+  <button class="filter" onclick="choose('Clothing',this)">Clothing</button>
+  <button class="filter" onclick="choose('Cosmetics',this)">Cosmetics</button>
+  <button class="filter" onclick="choose('Skincare',this)">Skincare</button>
+  <button class="filter" onclick="choose('Accessories',this)">Accessories</button>
+ </div>
+ <div class="products" id="productGrid" style="margin-top:22px"></div>
+</section>
+
+<section class="banner">
+ <h2>Style That Speaks For You ✨</h2>
+ <p>Discover your favourite fashion and beauty essentials.</p>
+ <a href="#products"><button class="primary" style="margin-top:18px">Explore Collection</button></a>
+</section>
+
+<section class="section" id="about">
+ <div class="heading">
+  <h2>About Rikti</h2>
+  <p>আপনার ফ্যাশন ও সৌন্দর্যের পছন্দের ঠিকানা।</p>
+ </div>
+ <p style="text-align:center;line-height:2;color:#896d7d">
+  Rikti Fashion & Cosmetics-এ আপনাকে স্বাগতম।
+  এখানে পাবেন ফ্যাশনেবল পোশাক, কসমেটিকস এবং
+  সৌন্দর্যচর্চার প্রয়োজনীয় পণ্য।
+ </p>
+</section>
+
+<footer>
+ <div class="footergrid">
+  <div>
+   <h3>RIKTI FASHION & COSMETICS</h3>
+   <p>Your destination for fashion and beauty.</p>
+  </div>
+  <div>
+   <h3>Quick Links</h3>
+   <p><a href="#home" style="color:white">Home</a></p>
+   <p><a href="#products" style="color:white">Products</a></p>
+   <p><a href="#about" style="color:white">About Us</a></p>
+  </div>
+  <div>
+   <h3>Payment</h3>
+   <p>Cash on Delivery</p>
+   <p>bKash</p>
+  </div>
+ </div>
+ <p style="text-align:center;margin-top:30px">© 2026 Rikti Fashion & Cosmetics. All Rights Reserved.</p>
+</footer>
+
+<div class="overlay" id="cartOverlay" onclick="if(event.target===this)closeCart()">
+ <div class="drawer">
+  <div class="drawerhead">
+   <h2>Shopping Cart</h2>
+   <button class="close" onclick="closeCart()">✕</button>
+  </div>
+  <div id="cartItems"></div>
+  <div class="total">Total: ৳<span id="total">0</span></div>
+  <button class="checkout" onclick="checkout()">Proceed to Checkout</button>
+ </div>
+</div>
+
+<div class="modal" id="checkoutModal">
+ <div class="modalbox">
+  <div style="display:flex;justify-content:space-between">
+   <h2>Place Your Order</h2>
+   <button class="close" onclick="closeCheckout()">✕</button>
+  </div>
+  <form id="orderForm">
+   <label>আপনার নাম</label>
+   <input required name="name" placeholder="Full Name">
+   <label>মোবাইল নম্বর</label>
+   <input required name="phone" type="tel" placeholder="01XXXXXXXXX">
+   <label>সম্পূর্ণ ঠিকানা</label>
+   <textarea required name="address" placeholder="আপনার ডেলিভারি ঠিকানা"></textarea>
+   <label>Payment Method</label>
+   <select name="payment">
+    <option>Cash on Delivery</option>
+    <option>bKash</option>
+   </select>
+   <p class="notice">bKash পেমেন্টের নম্বর ও অর্ডার গ্রহণের ব্যবস্থা Admin Panel তৈরির সময় যুক্ত করা হবে।</p>
+   <button class="checkout" type="submit">Confirm Order</button>
+  </form>
+ </div>
+</div>
+
+<script>
+const products=[
+{id:1,name:"Elegant Women's Dress",category:"Clothing",price:1250,img:"https://images.unsplash.com/photo-1539008835657-9e8e9680c956?w=500"},
+{id:2,name:"Fashion Kurti",category:"Clothing",price:850,img:"https://images.unsplash.com/photo-1585487000160-6ebcfceb0d03?w=500"},
+{id:3,name:"Stylish Handbag",category:"Accessories",price:950,img:"https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=500"},
+{id:4,name:"Premium Lipstick",category:"Cosmetics",price:450,img:"https://images.unsplash.com/photo-1586495777744-4413f21062fa?w=500"},
+{id:5,name:"Skincare Serum",category:"Skincare",price:650,img:"https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=500"},
+{id:6,name:"Makeup Essentials",category:"Cosmetics",price:1100,img:"https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=500"},
+{id:7,name:"Women's Fashion Set",category:"Clothing",price:1450,img:"https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=500"},
+{id:8,name:"Fashion Earrings",category:"Accessories",price:350,img:"https://images.unsplash.com/photo-1617038220319-276d3cfab638?w=500"},
+{id:9,name:"Face Care Cream",category:"Skincare",price:550,img:"https://images.unsplash.com/photo-1556229010-6c3f2c9ca5f8?w=500"},
+{id:10,name:"Luxury Beauty Set",category:"Cosmetics",price:1350,img:"https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?w=500"},
+{id:11,name:"Casual Fashion",category:"Clothing",price:990,img:"https://images.unsplash.com/photo-1483985988355-763728e1935b?w=500"},
+{id:12,name:"Beauty Accessories",category:"Accessories",price:400,img:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500"}
+];
+
+let category="All";
+let cart=[];
+
+function render(){
+ let q=document.getElementById("search").value.toLowerCase();
+ let sort=document.getElementById("sort").value;
+ let list=products.filter(p=>
+ (category==="All"||p.category===category)&&p.name.toLowerCase().includes(q)
+ );
+ if(sort==="low")list.sort((a,b)=>a.price-b.price);
+ if(sort==="high")list.sort((a,b)=>b.price-a.price);
+ document.getElementById("productGrid").innerHTML=list.map(p=>`
+ <div class="product">
+  <span class="badge">${p.category}</span>
+  <img src="${p.img}" alt="${p.name}">
+  <div class="pinfo">
+   <h3>${p.name}</h3>
+   <p>${p.category}</p>
+   <div class="price">৳${p.price}</div>
+   <button class="add" onclick="addCart(${p.id})">+ Add to Cart</button>
+  </div>
+ </div>`).join("")||"<p>No products found.</p>";
+}
+function choose(c,btn){
+ category=c;
+ document.querySelectorAll(".filter").forEach(x=>x.classList.remove("active"));
+ if(btn)btn.classList.add("active");
+ else document.querySelectorAll(".filter").forEach(x=>{
+  if(x.textContent===c)x.classList.add("active");
+ });
+ render();
+ document.getElementById("products").scrollIntoView({behavior:"smooth"});
+}
+function addCart(id){
+ let item=cart.find(x=>x.id===id);
+ if(item)item.qty++;
+ else cart.push({id,qty:1});
+ updateCart();
+}
+function updateCart(){
+ document.getElementById("count").textContent=cart.reduce((s,x)=>s+x.qty,0);
+ document.getElementById("cartItems").innerHTML=cart.map(x=>{
+ let p=products.find(y=>y.id===x.id);
+ return `<div class="cartitem">
+ <img src="${p.img}">
+ <div><b>${p.name}</b><p>৳${p.price}</p>
+ <div class="qty">
+ <button onclick="changeQty(${p.id},-1)">−</button>
+ ${x.qty}
+ <button onclick="changeQty(${p.id},1)">+</button>
+ </div></div>
+ <b>৳${p.price*x.qty}</b>
+ </div>`;
+ }).join("")||"<p>Your cart is empty.</p>";
+ document.getElementById("total").textContent=cart.reduce((s,x)=>{
+ return s+products.find(p=>p.id===x.id).price*x.qty;
+ },0);
+}
+function changeQty(id,n){
+ let item=cart.find(x=>x.id===id);
+ item.qty+=n;
+ if(item.qty<=0)cart=cart.filter(x=>x.id!==id);
+ updateCart();
+}
+function openCart(){
+ document.getElementById("cartOverlay").classList.add("show");
+}
+function closeCart(){
+ document.getElementById("cartOverlay").classList.remove("show");
+}
+function checkout(){
+ if(!cart.length){alert("Your cart is empty!");return}
+ closeCart();
+ document.getElementById("checkoutModal").classList.add("show");
+}
+function closeCheckout(){
+ document.getElementById("checkoutModal").classList.remove("show");
+}
+document.getElementById("orderForm").addEventListener("submit",function(e){
+ e.preventDefault();
+ alert("Website demo: Checkout form is ready, but orders are not yet being saved or sent. Admin and order database will be connected in the next phase.");
+});
+render();
+updateCart();
+</script>
+</body>
+</html>
