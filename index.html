@@ -30,7 +30,7 @@
 <div id="cartModal" class="hidden" style="position:fixed;inset:0;background:#24161bbd;z-index:21;overflow:auto;padding:20px"><div class="panel" style="max-width:600px;margin:5vh auto"><div class="row" style="justify-content:space-between"><h3>Shopping Bag</h3><button onclick="document.getElementById('cartModal').classList.add('hidden')">✕</button></div><div id="cartLines"></div><p id="cartTotal"></p><button class="btn" onclick="placeOrder()">PLACE ORDER</button></div></div>
 <script>
 /* Paste Supabase Project URL and publishable/anon key below. Never use service_role here. */
-const SUPABASE_URL="https://hetmbtqccztoqatoweqz.supabase.co/rest/v1/";
+const SUPABASE_URL="https://hetmbtqccztoqatoweqz.supabase.co";
 const SUPABASE_ANON_KEY="sb_publishable_Mc-TiQ8WpzvhU_FyoETduw_St-BwuYm";
 const db=(window.supabase && SUPABASE_URL.startsWith("https://") && SUPABASE_ANON_KEY.startsWith("eyJ"))
 ?window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY):null;
