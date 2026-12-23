@@ -15,8 +15,8 @@
 <main class="main"><header class="top"><strong id="pageTitle">Dashboard</strong><div><span id="adminEmail" class="muted"></span> <button class="soft" onclick="logout()">Logout</button></div></header><div class="content" id="view"></div></main></div>
 <div id="modal" class="modal hidden"><div class="modalbox"><div class="modalhead"><h2 id="modalTitle">Add Product</h2><button class="soft" onclick="closeModal()">✕</button></div><div id="modalBody"></div></div></div>
 <script>
-const SUPABASE_URL="PASTE_YOUR_SUPABASE_PROJECT_URL";
-const SUPABASE_KEY="PASTE_YOUR_SUPABASE_PUBLISHABLE_OR_ANON_KEY";
+const SUPABASE_URL="https://hetmbtqccztoqatoweqz.supabase.co";
+const SUPABASE_KEY="sb_publishable_Mc-TiQ8WpzvhU_FyoETduw_St-BwuYm";
 const db=window.supabase?.createClient(SUPABASE_URL,SUPABASE_KEY);
 let currentUser=null, page="dashboard", products=[], orders=[];
 const $=id=>document.getElementById(id);
